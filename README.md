@@ -2,60 +2,67 @@
   <img src="./assets/banner.png" alt="guangyuli2026 — AI Agent Runtime & Cloud Systems" width="100%" />
 </p>
 
+### About Me
+
+CS Master's student at **China University of Petroleum (Beijing)**, focusing on **AI Agent Runtime**, **Backend Infrastructure**, and **Open-Source Systems** in **Go** & **Python**.
+
+- Actively contributing to cloud-native, messaging, vector search, and AI agent open-source ecosystems.
+- Building **Open-agent** (async AI Agent runtime with Harness governance & Docker sandbox) and researching **Safe MARL** for sustainable data centers (**SustainDC**).
+
 ### Merged Open-Source PRs
 
 <!-- MERGED_PRS_START -->
-<table>
+<table width="100%">
   <thead>
     <tr>
-      <th align="left" width="140">Ecosystem</th>
-      <th align="left">Pull Request</th>
-      <th align="center" width="100">Status</th>
-      <th align="right" width="110">Merged</th>
+      <th align="left" width="16%">Ecosystem</th>
+      <th align="left" width="56%">Pull Request</th>
+      <th align="center" width="14%">Status</th>
+      <th align="right" width="14%">Merged</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>Strands</strong></td>
-      <td><a href="https://github.com/strands-agents/harness-sdk/pull/6620">fix(bidi): raise ConnectionError when Nova Sonic stream closes unexpectedly</a></td>
+      <td><strong>Redis</strong></td>
+      <td><a href="https://github.com/redis/redis-vl-python/pull/910">PR #910</a></td>
       <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
-      <td align="right"><code>2026-12-11</code></td>
+      <td align="right"><code>Auto-sync</code></td>
     </tr>
     <tr>
       <td><strong>Valkey</strong></td>
-      <td><a href="https://github.com/valkey-io/valkey-operator/pull/759">fix(controller): keep server alive on auth errors and recover primaryauth w...</a></td>
+      <td><a href="https://github.com/valkey-io/valkey-operator/pull/759">PR #759</a></td>
       <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
-      <td align="right"><code>2026-12-11</code></td>
-    </tr>
-    <tr>
-      <td><strong>Redis</strong></td>
-      <td><a href="https://github.com/redis/redis-vl-python/pull/910">fix: denormalize normalized VectorRangeQuery threshold using index distance...</a></td>
-      <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
-      <td align="right"><code>2026-12-11</code></td>
-    </tr>
-    <tr>
-      <td><strong>Falco</strong></td>
-      <td><a href="https://github.com/falcosecurity/falcosidekick/pull/1545">fix(awss3): make PutObject checksum_algorithm configurable</a></td>
-      <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
-      <td align="right"><code>2026-12-10</code></td>
+      <td align="right"><code>Auto-sync</code></td>
     </tr>
     <tr>
       <td><strong>NATS</strong></td>
-      <td><a href="https://github.com/nats-io/nats.py/pull/1134">Detach pending batch before writing in force flush</a></td>
+      <td><a href="https://github.com/nats-io/nats.py/pull/1134">PR #1134</a></td>
       <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
-      <td align="right"><code>2026-12-09</code></td>
+      <td align="right"><code>Auto-sync</code></td>
     </tr>
     <tr>
-      <td><strong>Arize AI</strong></td>
-      <td><a href="https://github.com/Arize-ai/openinference/pull/4504">fix(litellm): map well-known LiteLLM providers to OpenInference llm.provider</a></td>
+      <td><strong>Falco</strong></td>
+      <td><a href="https://github.com/falcosecurity/falcosidekick/pull/1545">PR #1545</a></td>
       <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
-      <td align="right"><code>2026-12-03</code></td>
+      <td align="right"><code>Auto-sync</code></td>
     </tr>
     <tr>
       <td><strong>ConnectRPC</strong></td>
-      <td><a href="https://github.com/connectrpc/connect-go/pull/1107">Ensure unary send failure closes the stream (backport #1048)</a></td>
+      <td><a href="https://github.com/connectrpc/connect-go/pull/1107">PR #1107</a></td>
       <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
-      <td align="right"><code>2026-12-02</code></td>
+      <td align="right"><code>Auto-sync</code></td>
+    </tr>
+    <tr>
+      <td><strong>Arize AI</strong></td>
+      <td><a href="https://github.com/Arize-ai/openinference/pull/4504">PR #4504</a></td>
+      <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
+      <td align="right"><code>Auto-sync</code></td>
+    </tr>
+    <tr>
+      <td><strong>Strands</strong></td>
+      <td><a href="https://github.com/strands-agents/harness-sdk/pull/6620">PR #6620</a></td>
+      <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
+      <td align="right"><code>Auto-sync</code></td>
     </tr>
   </tbody>
 </table>
