@@ -1,0 +1,43 @@
+name: Sync Merged Open-Source PRs
+
+on:
+  schedule:
+    # Runs daily at 02:00 UTC (10:00 AM Beijing Time)
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/update_prs.py"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch merged PRs and update README
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USERNAME: ${{ github.repository_owner }}
+        run: python3 scripts/update_prs.py
+
+      - name: Commit and push if updated
+        run: |
+          if git diff --quiet README.md; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "chore: sync merged open-source PRs"
+          git push
