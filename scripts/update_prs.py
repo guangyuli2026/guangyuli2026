@@ -125,13 +125,13 @@ def render_table(prs: list[dict]) -> str:
         )
 
     body = "\n".join(rows)
-    return f"""<table>
+    return f"""<table width="100%">
   <thead>
     <tr>
-      <th align="left" width="140">Ecosystem</th>
-      <th align="left">Pull Request</th>
-      <th align="center" width="100">Status</th>
-      <th align="right" width="110">Merged</th>
+      <th align="left" width="16%">Ecosystem</th>
+      <th align="left" width="56%">Pull Request</th>
+      <th align="center" width="14%">Status</th>
+      <th align="right" width="14%">Merged</th>
     </tr>
   </thead>
   <tbody>
