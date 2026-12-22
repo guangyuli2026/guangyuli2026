@@ -1,16 +1,86 @@
-## Hi there 👋
+<p align="center">
+  <img src="./assets/banner.png" alt="guangyuli2026 — AI Agent Runtime & Cloud Systems" width="100%" />
+</p>
 
-<!--
-**guangyuli2026/guangyuli2026** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+### Merged Open-Source PRs
 
-Here are some ideas to get you started:
+<!-- MERGED_PRS_START -->
+<table>
+  <thead>
+    <tr>
+      <th align="left" width="160">Ecosystem</th>
+      <th align="left">Pull Request</th>
+      <th align="center" width="100">Status</th>
+      <th align="right" width="110">Merged</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Redis</strong></td>
+      <td><a href="https://github.com/redis/redis-vl-python/pull/910">PR #910</a></td>
+      <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
+      <td align="right">Auto-sync</td>
+    </tr>
+    <tr>
+      <td><strong>Valkey</strong></td>
+      <td><a href="https://github.com/valkey-io/valkey-operator/pull/759">PR #759</a></td>
+      <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
+      <td align="right">Auto-sync</td>
+    </tr>
+    <tr>
+      <td><strong>NATS</strong></td>
+      <td><a href="https://github.com/nats-io/nats.py/pull/1134">PR #1134</a></td>
+      <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
+      <td align="right">Auto-sync</td>
+    </tr>
+    <tr>
+      <td><strong>Falco</strong></td>
+      <td><a href="https://github.com/falcosecurity/falcosidekick/pull/1545">PR #1545</a></td>
+      <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
+      <td align="right">Auto-sync</td>
+    </tr>
+    <tr>
+      <td><strong>ConnectRPC</strong></td>
+      <td><a href="https://github.com/connectrpc/connect-go/pull/1107">PR #1107</a></td>
+      <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
+      <td align="right">Auto-sync</td>
+    </tr>
+    <tr>
+      <td><strong>Arize AI</strong></td>
+      <td><a href="https://github.com/Arize-ai/openinference/pull/4504">PR #4504</a></td>
+      <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
+      <td align="right">Auto-sync</td>
+    </tr>
+    <tr>
+      <td><strong>Strands</strong></td>
+      <td><a href="https://github.com/strands-agents/harness-sdk/pull/6620">PR #6620</a></td>
+      <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
+      <td align="right">Auto-sync</td>
+    </tr>
+  </tbody>
+</table>
+<!-- MERGED_PRS_END -->
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+### Featured Projects
+
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Open-agent</strong><br />
+      <sub>Industrial-grade async AI Agent runtime built in pure Python <code>asyncio</code>: Runner state machine, tiered Guardrails, context-budget governance middleware, SQLite checkpoint resume, and isolated Docker Sandbox.</sub>
+      <br /><br />
+      <img src="https://img.shields.io/badge/Python-EEF2FF?style=flat-square&logo=python&logoColor=3776AB" alt="Python" />
+      <img src="https://img.shields.io/badge/asyncio-F3E8FF?style=flat-square&color=F3E8FF&labelColor=F3E8FF" alt="asyncio" />
+      <img src="https://img.shields.io/badge/Docker-E0F2FE?style=flat-square&logo=docker&logoColor=2496ED" alt="Docker" />
+      <img src="https://img.shields.io/badge/SQLite-F1F5F9?style=flat-square&logo=sqlite&logoColor=003B57" alt="SQLite" />
+    </td>
+    <td width="50%" valign="top">
+      <strong>SustainDC</strong><br />
+      <sub>Safe multi-agent reinforcement learning for sustainable data center energy &amp; thermal management using Dynamic PBRS and PID-Lagrangian constraints.</sub>
+      <br /><br />
+      <img src="https://img.shields.io/badge/PyTorch-FEF2F2?style=flat-square&logo=pytorch&logoColor=EE4C2C" alt="PyTorch" />
+      <img src="https://img.shields.io/badge/Safe_MARL-ECFDF5?style=flat-square&color=ECFDF5&labelColor=ECFDF5" alt="Safe MARL" />
+      <img src="https://img.shields.io/badge/RL-FFF7ED?style=flat-square&color=FFF7ED&labelColor=FFF7ED" alt="RL" />
+    </td>
+  </tr>
+</table>
