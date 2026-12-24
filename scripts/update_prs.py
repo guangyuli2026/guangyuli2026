@@ -23,7 +23,7 @@ USERNAME = os.environ.get("GH_USERNAME", "guangyuli2026")
 README_PATH = os.environ.get("README_PATH", "README.md")
 START_MARKER = "<!-- MERGED_PRS_START -->"
 END_MARKER = "<!-- MERGED_PRS_END -->"
-MAX_TITLE_LEN = 52
+MAX_TITLE_LEN = 48
 TRAILING_STOPWORDS = {
     "a", "an", "and", "as", "at", "by", "for", "from", "in",
     "of", "on", "or", "the", "to", "using", "when", "with",
@@ -121,9 +121,11 @@ def fetch_merged_prs(username: str, token: str | None) -> list[dict]:
 def format_date(iso_str: str) -> str:
     try:
         dt = datetime.fromisoformat(iso_str.replace("Z", "+00:00"))
-        return dt.strftime("%Y-%m-%d")
+        s = dt.strftime("%Y-%m-%d")
     except ValueError:
-        return iso_str[:10]
+        s = iso_str[:10]
+    # Use non-breaking hyphens so GitHub table never splits date across two lines
+    return s.replace("-", "&#8209;")
 
 
 def group_by_ecosystem(prs: list[dict]) -> list[tuple[str, str, list[dict]]]:
@@ -152,13 +154,13 @@ def render_table(prs: list[dict]) -> str:
         )
         if count > 1:
             eco_cell = (
-                f'      <td rowspan="{count}" valign="middle" nowrap>'
+                f'      <td rowspan="{count}" valign="middle">'
                 f'{avatar}&nbsp;&nbsp;<strong>{eco_esc}</strong><br />'
                 f'<sub>{count} PRs</sub></td>'
             )
         else:
             eco_cell = (
-                f'      <td valign="middle" nowrap>'
+                f'      <td valign="middle">'
                 f'{avatar}&nbsp;&nbsp;<strong>{eco_esc}</strong></td>'
             )
 
@@ -175,10 +177,10 @@ def render_table(prs: list[dict]) -> str:
                 f'      <td valign="middle"><a href="{url}" title="{full_title}">{short_title}</a></td>'
             )
             cells.append(
-                '      <td align="center" valign="middle"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>'
+                '      <td align="center" valign="middle"><img src="./assets/badge-merged.svg" alt="Merged" width="71" height="20" /></td>'
             )
             cells.append(
-                f'      <td align="right" valign="middle" nowrap><code>{date_str}</code></td>'
+                f'      <td align="right" valign="middle"><code>{date_str}</code></td>'
             )
             rows.append("    <tr>\n" + "\n".join(cells) + "\n    </tr>")
 
@@ -186,10 +188,10 @@ def render_table(prs: list[dict]) -> str:
     return f"""<table width="100%">
   <thead>
     <tr>
-      <th align="left" width="18%">Ecosystem</th>
-      <th align="left" width="58%">Pull Request</th>
-      <th align="center" width="11%">Status</th>
-      <th align="right" width="13%">Merged</th>
+      <th align="left" width="20%">Ecosystem</th>
+      <th align="left" width="52%">Pull Request</th>
+      <th align="center" width="12%">Status</th>
+      <th align="right" width="16%">Merged</th>
     </tr>
   </thead>
   <tbody>
