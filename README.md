@@ -2,13 +2,6 @@
   <img src="./assets/banner.png" alt="guangyuli2026 — AI Agent Runtime & Cloud Systems" width="100%" />
 </p>
 
-### About Me
-
-CS Master's student at **China University of Petroleum (Beijing)**, focusing on **AI Agent Runtime**, **Backend Infrastructure**, and **Open-Source Systems** in **Go** & **Python**.
-
-- Actively contributing to cloud-native, messaging, vector search, and AI agent open-source ecosystems.
-- Building **Open-agent** (async AI Agent runtime with Harness governance & Docker sandbox) and researching **Safe MARL** for sustainable data centers (**SustainDC**).
-
 ### Merged Open-Source PRs
 
 <!-- MERGED_PRS_START -->
