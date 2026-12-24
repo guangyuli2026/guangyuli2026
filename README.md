@@ -8,51 +8,51 @@
 <table width="100%">
   <thead>
     <tr>
-      <th align="left" width="16%">Ecosystem</th>
-      <th align="left" width="56%">Pull Request</th>
+      <th align="left" width="19%">Ecosystem</th>
+      <th align="left" width="53%">Pull Request</th>
       <th align="center" width="14%">Status</th>
       <th align="right" width="14%">Merged</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>Strands</strong></td>
+      <td nowrap><img src="https://github.com/strands-agents.png?size=40" width="18" height="18" align="absmiddle" alt="Strands" />&nbsp;&nbsp;<strong>Strands</strong></td>
       <td><a href="https://github.com/strands-agents/harness-sdk/pull/6620">fix(bidi): raise ConnectionError when Nova Sonic stream closes unexpectedly</a></td>
       <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
       <td align="right"><code>2026-12-11</code></td>
     </tr>
     <tr>
-      <td><strong>Valkey</strong></td>
+      <td nowrap><img src="https://github.com/valkey-io.png?size=40" width="18" height="18" align="absmiddle" alt="Valkey" />&nbsp;&nbsp;<strong>Valkey</strong></td>
       <td><a href="https://github.com/valkey-io/valkey-operator/pull/759">fix(controller): keep server alive on auth errors and recover primaryauth w...</a></td>
       <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
       <td align="right"><code>2026-12-11</code></td>
     </tr>
     <tr>
-      <td><strong>Redis</strong></td>
+      <td nowrap><img src="https://github.com/redis.png?size=40" width="18" height="18" align="absmiddle" alt="Redis" />&nbsp;&nbsp;<strong>Redis</strong></td>
       <td><a href="https://github.com/redis/redis-vl-python/pull/910">fix: denormalize normalized VectorRangeQuery threshold using index distance...</a></td>
       <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
       <td align="right"><code>2026-12-11</code></td>
     </tr>
     <tr>
-      <td><strong>Falco</strong></td>
+      <td nowrap><img src="https://github.com/falcosecurity.png?size=40" width="18" height="18" align="absmiddle" alt="Falco" />&nbsp;&nbsp;<strong>Falco</strong></td>
       <td><a href="https://github.com/falcosecurity/falcosidekick/pull/1545">fix(awss3): make PutObject checksum_algorithm configurable</a></td>
       <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
       <td align="right"><code>2026-12-10</code></td>
     </tr>
     <tr>
-      <td><strong>NATS</strong></td>
+      <td nowrap><img src="https://github.com/nats-io.png?size=40" width="18" height="18" align="absmiddle" alt="NATS" />&nbsp;&nbsp;<strong>NATS</strong></td>
       <td><a href="https://github.com/nats-io/nats.py/pull/1134">Detach pending batch before writing in force flush</a></td>
       <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
       <td align="right"><code>2026-12-09</code></td>
     </tr>
     <tr>
-      <td><strong>Arize AI</strong></td>
+      <td nowrap><img src="https://github.com/Arize-ai.png?size=40" width="18" height="18" align="absmiddle" alt="Arize AI" />&nbsp;&nbsp;<strong>Arize AI</strong></td>
       <td><a href="https://github.com/Arize-ai/openinference/pull/4504">fix(litellm): map well-known LiteLLM providers to OpenInference llm.provider</a></td>
       <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
       <td align="right"><code>2026-12-03</code></td>
     </tr>
     <tr>
-      <td><strong>ConnectRPC</strong></td>
+      <td nowrap><img src="https://github.com/connectrpc.png?size=40" width="18" height="18" align="absmiddle" alt="ConnectRPC" />&nbsp;&nbsp;<strong>ConnectRPC</strong></td>
       <td><a href="https://github.com/connectrpc/connect-go/pull/1107">Ensure unary send failure closes the stream (backport #1048)</a></td>
       <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
       <td align="right"><code>2026-12-02</code></td>
@@ -84,3 +84,4 @@
     </td>
   </tr>
 </table>
+
