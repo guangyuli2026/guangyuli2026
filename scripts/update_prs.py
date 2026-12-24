@@ -23,7 +23,7 @@ USERNAME = os.environ.get("GH_USERNAME", "guangyuli2026")
 README_PATH = os.environ.get("README_PATH", "README.md")
 START_MARKER = "<!-- MERGED_PRS_START -->"
 END_MARKER = "<!-- MERGED_PRS_END -->"
-MAX_TITLE_LEN = 48
+MAX_TITLE_LEN = 44
 TRAILING_STOPWORDS = {
     "a", "an", "and", "as", "at", "by", "for", "from", "in",
     "of", "on", "or", "the", "to", "using", "when", "with",
@@ -155,13 +155,13 @@ def render_table(prs: list[dict]) -> str:
         if count > 1:
             eco_cell = (
                 f'      <td rowspan="{count}" valign="middle">'
-                f'{avatar}&nbsp;&nbsp;<strong>{eco_esc}</strong><br />'
+                f'{avatar}&nbsp;<strong>{eco_esc}</strong><br />'
                 f'<sub>{count} PRs</sub></td>'
             )
         else:
             eco_cell = (
                 f'      <td valign="middle">'
-                f'{avatar}&nbsp;&nbsp;<strong>{eco_esc}</strong></td>'
+                f'{avatar}&nbsp;<strong>{eco_esc}</strong></td>'
             )
 
         for idx, pr in enumerate(items):
@@ -188,8 +188,8 @@ def render_table(prs: list[dict]) -> str:
     return f"""<table width="100%">
   <thead>
     <tr>
-      <th align="left" width="20%">Ecosystem</th>
-      <th align="left" width="52%">Pull Request</th>
+      <th align="left" width="23%">Ecosystem</th>
+      <th align="left" width="49%">Pull Request</th>
       <th align="center" width="12%">Status</th>
       <th align="right" width="16%">Merged</th>
     </tr>
