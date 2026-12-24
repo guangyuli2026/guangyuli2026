@@ -16,6 +16,12 @@
   </thead>
   <tbody>
     <tr>
+      <td valign="middle"><img src="https://github.com/langgenius.png?size=40" width="18" height="18" align="absmiddle" alt="Dify" />&nbsp;<strong>Dify</strong></td>
+      <td valign="middle"><a href="https://github.com/langgenius/dify-plugin-daemon/pull/870" title="fix(slim): validate PluginID in pluginWorkingPath to keep paths within plugin folder">fix(slim): validate PluginID…</a></td>
+      <td align="center" valign="middle"><img src="./assets/badge-merged.svg" alt="Merged" width="71" height="20" /></td>
+      <td align="right" valign="middle"><code>2026&#8209;12&#8209;24</code></td>
+    </tr>
+    <tr>
       <td valign="middle"><img src="https://github.com/strands-agents.png?size=40" width="18" height="18" align="absmiddle" alt="Strands" />&nbsp;<strong>Strands</strong></td>
       <td valign="middle"><a href="https://github.com/strands-agents/harness-sdk/pull/6620" title="fix(bidi): raise ConnectionError when Nova Sonic stream closes unexpectedly">fix(bidi): raise ConnectionError when Nova…</a></td>
       <td align="center" valign="middle"><img src="./assets/badge-merged.svg" alt="Merged" width="71" height="20" /></td>
