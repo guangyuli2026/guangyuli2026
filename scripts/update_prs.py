@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Auto-sync merged external PRs for guangyuli2026 into README.md.
 
-Strictly fetches ONLY actually merged external PRs (never closed/unmerged PRs)
-and displays clean Ecosystem / Organization names without sub-repo paths.
+Strictly fetches ONLY actually merged external PRs (never closed/unmerged PRs),
+groups multiple PRs from the same ecosystem/main repo using rowspan, keeps
+every row at uniform single-line height, and preserves org avatar icons.
 """
 
 from __future__ import annotations
 
 import argparse
+from collections import OrderedDict
 import html
 import json
 import os
@@ -21,6 +23,11 @@ USERNAME = os.environ.get("GH_USERNAME", "guangyuli2026")
 README_PATH = os.environ.get("README_PATH", "README.md")
 START_MARKER = "<!-- MERGED_PRS_START -->"
 END_MARKER = "<!-- MERGED_PRS_END -->"
+MAX_TITLE_LEN = 52
+TRAILING_STOPWORDS = {
+    "a", "an", "and", "as", "at", "by", "for", "from", "in",
+    "of", "on", "or", "the", "to", "using", "when", "with",
+}
 
 # Clean display names for ecosystems (hides sub-repo paths)
 ORG_DISPLAY_MAP = {
@@ -53,6 +60,21 @@ def format_ecosystem(owner: str) -> str:
     return cleaned.replace("-", " ").replace("_", " ").title()
 
 
+def truncate_title(title: str, max_len: int = MAX_TITLE_LEN) -> str:
+    """Truncate PR title cleanly at a word boundary so every row stays single-line."""
+    title = " ".join(title.split())
+    if len(title) <= max_len:
+        return title
+    cut = title[: max_len - 1]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    words = cut.split()
+    while len(words) > 2 and words[-1].lower().rstrip(",;:-/(") in TRAILING_STOPWORDS:
+        words.pop()
+    cut = " ".join(words).rstrip(" ,;:-/(.")
+    return cut + "…"
+
+
 def fetch_merged_prs(username: str, token: str | None) -> list[dict]:
     query = f"is:pr is:merged author:{username} -user:{username}"
     url = (
@@ -80,9 +102,10 @@ def fetch_merged_prs(username: str, token: str | None) -> list[dict]:
             continue
         repo_url = item.get("repository_url", "")
         parts = repo_url.rstrip("/").split("/")
-        owner = parts[-2] if len(parts) >= 2 else "Open Source"
+        owner = parts[-2] if len(parts) >= 2 else "OpenSource"
         prs.append(
             {
+                "owner": owner,
                 "ecosystem": format_ecosystem(owner),
                 "title": item.get("title", f"PR #{item.get('number', '')}").strip(),
                 "number": item.get("number"),
@@ -103,35 +126,70 @@ def format_date(iso_str: str) -> str:
         return iso_str[:10]
 
 
+def group_by_ecosystem(prs: list[dict]) -> list[tuple[str, str, list[dict]]]:
+    """Group PRs by ecosystem, ordered by each ecosystem's most recent merged PR."""
+    groups: OrderedDict[str, tuple[str, list[dict]]] = OrderedDict()
+    for pr in sorted(prs, key=lambda x: x["merged_at"], reverse=True):
+        eco = pr["ecosystem"]
+        if eco not in groups:
+            groups[eco] = (pr["owner"], [])
+        groups[eco][1].append(pr)
+    return [(eco, owner, items) for eco, (owner, items) in groups.items()]
+
+
 def render_table(prs: list[dict]) -> str:
     if not prs:
         return "_No merged external PRs found yet._"
 
-    rows = []
-    for pr in prs:
-        eco = html.escape(pr["ecosystem"])
-        title = html.escape(pr["title"])
-        if len(title) > 78:
-            title = title[:75].rstrip() + "..."
-        url = html.escape(pr["url"], quote=True)
-        date_str = format_date(pr["merged_at"])
-        rows.append(
-            f"""    <tr>
-      <td><strong>{eco}</strong></td>
-      <td><a href="{url}">{title}</a></td>
-      <td align="center"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>
-      <td align="right"><code>{date_str}</code></td>
-    </tr>"""
+    rows: list[str] = []
+    for eco, owner, items in group_by_ecosystem(prs):
+        eco_esc = html.escape(eco)
+        owner_esc = html.escape(owner, quote=True)
+        count = len(items)
+        avatar = (
+            f'<img src="https://github.com/{owner_esc}.png?size=40" '
+            f'width="18" height="18" align="absmiddle" alt="{eco_esc}" />'
         )
+        if count > 1:
+            eco_cell = (
+                f'      <td rowspan="{count}" valign="middle" nowrap>'
+                f'{avatar}&nbsp;&nbsp;<strong>{eco_esc}</strong><br />'
+                f'<sub>{count} PRs</sub></td>'
+            )
+        else:
+            eco_cell = (
+                f'      <td valign="middle" nowrap>'
+                f'{avatar}&nbsp;&nbsp;<strong>{eco_esc}</strong></td>'
+            )
+
+        for idx, pr in enumerate(items):
+            full_title = html.escape(" ".join(pr["title"].split()), quote=True)
+            short_title = html.escape(truncate_title(pr["title"]))
+            url = html.escape(pr["url"], quote=True)
+            date_str = format_date(pr["merged_at"])
+
+            cells = []
+            if idx == 0:
+                cells.append(eco_cell)
+            cells.append(
+                f'      <td valign="middle"><a href="{url}" title="{full_title}">{short_title}</a></td>'
+            )
+            cells.append(
+                '      <td align="center" valign="middle"><img src="./assets/badge-merged.svg" alt="Merged" height="20" /></td>'
+            )
+            cells.append(
+                f'      <td align="right" valign="middle" nowrap><code>{date_str}</code></td>'
+            )
+            rows.append("    <tr>\n" + "\n".join(cells) + "\n    </tr>")
 
     body = "\n".join(rows)
     return f"""<table width="100%">
   <thead>
     <tr>
-      <th align="left" width="16%">Ecosystem</th>
-      <th align="left" width="56%">Pull Request</th>
-      <th align="center" width="14%">Status</th>
-      <th align="right" width="14%">Merged</th>
+      <th align="left" width="18%">Ecosystem</th>
+      <th align="left" width="58%">Pull Request</th>
+      <th align="center" width="11%">Status</th>
+      <th align="right" width="13%">Merged</th>
     </tr>
   </thead>
   <tbody>
