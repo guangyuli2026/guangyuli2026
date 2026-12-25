@@ -16,6 +16,17 @@
   </thead>
   <tbody>
     <tr>
+      <td rowspan="2" valign="middle"><img src="https://github.com/nats-io.png?size=40" width="18" height="18" align="absmiddle" alt="NATS" />&nbsp;<strong>NATS</strong><br /><sub>2 PRs</sub></td>
+      <td valign="middle"><a href="https://github.com/nats-io/nats.py/pull/1136" title="Wait for in-flight deliveries before marking a KV watch initialized">Wait for in-flight deliveries before…</a></td>
+      <td align="center" valign="middle"><img src="./assets/badge-merged.svg" alt="Merged" width="71" height="20" /></td>
+      <td align="right" valign="middle"><code>2026&#8209;12&#8209;25</code></td>
+    </tr>
+    <tr>
+      <td valign="middle"><a href="https://github.com/nats-io/nats.py/pull/1134" title="Detach pending batch before writing in force flush">Detach pending batch before writing…</a></td>
+      <td align="center" valign="middle"><img src="./assets/badge-merged.svg" alt="Merged" width="71" height="20" /></td>
+      <td align="right" valign="middle"><code>2026&#8209;12&#8209;09</code></td>
+    </tr>
+    <tr>
       <td valign="middle"><img src="https://github.com/langgenius.png?size=40" width="18" height="18" align="absmiddle" alt="Dify" />&nbsp;<strong>Dify</strong></td>
       <td valign="middle"><a href="https://github.com/langgenius/dify-plugin-daemon/pull/870" title="fix(slim): validate PluginID in pluginWorkingPath to keep paths within plugin folder">fix(slim): validate PluginID…</a></td>
       <td align="center" valign="middle"><img src="./assets/badge-merged.svg" alt="Merged" width="71" height="20" /></td>
@@ -44,12 +55,6 @@
       <td valign="middle"><a href="https://github.com/falcosecurity/falcosidekick/pull/1545" title="fix(awss3): make PutObject checksum_algorithm configurable">fix(awss3): make PutObject…</a></td>
       <td align="center" valign="middle"><img src="./assets/badge-merged.svg" alt="Merged" width="71" height="20" /></td>
       <td align="right" valign="middle"><code>2026&#8209;12&#8209;10</code></td>
-    </tr>
-    <tr>
-      <td valign="middle"><img src="https://github.com/nats-io.png?size=40" width="18" height="18" align="absmiddle" alt="NATS" />&nbsp;<strong>NATS</strong></td>
-      <td valign="middle"><a href="https://github.com/nats-io/nats.py/pull/1134" title="Detach pending batch before writing in force flush">Detach pending batch before writing…</a></td>
-      <td align="center" valign="middle"><img src="./assets/badge-merged.svg" alt="Merged" width="71" height="20" /></td>
-      <td align="right" valign="middle"><code>2026&#8209;12&#8209;09</code></td>
     </tr>
     <tr>
       <td valign="middle"><img src="https://github.com/Arize-ai.png?size=40" width="18" height="18" align="absmiddle" alt="Arize AI" />&nbsp;<strong>Arize AI</strong></td>
